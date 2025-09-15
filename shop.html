@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+
+
+
+    <style>
+        body{
+            background-color:pink;
+        }
+    
+        h1{
+            
+            margin-top:300px;
+            font-size:100px;
+            font-family: 'Indie Flower', cursive;
+            font-family: 'Tangerine', cursive;
+            text-align: center;
+               
+        }
+    
+        .btn button{
+              
+            width:270px;
+            height:60px;
+            margin-left:20px;
+            margin-top:-15px;
+            font-size:38px;
+            background-color: rgb(255, 152, 205);
+            font-weight:bold;
+            border-radius:30px;
+            border:solid 2px rgb(0, 0, 0);
+            cursor:pointer;
+            box-shadow: 0px 0px 10px rgb(235, 29, 153);  
+            font-family: 'Indie Flower', cursive;
+            font-family: 'Tangerine', cursive;
+         
+        }
+    
+        .btn{
+            margin-left:320px;      
+        }
+            
+        .btn button:hover {
+            transform:scale(1.1);
+            box-shadow: 0px 0px 25px white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <!-- SELECT FLOWER-->
+    <h1>Which one would you like to choose?</h1>
+
+    <div class="btn">
+        <a href="wedding.html">
+            <button>Wedding Flowers</button>
+        </a>
+        <a href="vase.html">
+            <button>Vase Arrangements</button>
+        </a>
+        <a href="bouquet.html">
+            <button>Bouquet Options</button>
+        </a>
+
+        <!--  HTML'de "button" elementinin doğrudan "href" özelliği bulunmaz. 
+     Eğer butonlara tıklanabilir bağlantılar eklemek istiyorsanız, "a" (anchor) elementini kullanmalısınız.-->
+
+    </div>
+
+    <div id="header-container"></div>
+
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+        });
+    </script>
+
+</body>
+
+</html>

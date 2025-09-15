@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouquet Options</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+
+
+    <style>
+        body {
+            overflow-x: hidden; /* Yatay scroll bar'ı gizler */
+        }
+        
+        .text {
+            width: 1520px;
+            height: 700px;
+            margin-left: -10px;
+            background-color: pink;
+            display: flex;
+            justify-content: flex-start;
+        }
+        
+        .block {
+            max-width: 900px;
+        }
+        
+        .block h1 {
+            margin-top: 280px;
+            margin-left: 570px;
+            font-size: 85px;
+            color: black;
+            font-family: 'Indie Flower', cursive;
+            font-family: 'Tangerine', cursive;
+        }
+        
+        .block p {
+            margin-top: -30px;
+            margin-left: 480px;
+            font-size: 27px;
+            margin-bottom: -120px;
+            color: black;
+        }
+        
+        .container1 {
+            width: 1000px;
+        }
+        
+        .container2 {
+            text-align: center;
+            display: flex;
+            margin-left: -130px;
+            width: 1300px;
+        }
+        
+        .container3 {
+            width: 1200px;
+        }
+        
+        .container4 {
+            width: 1600px;
+        }
+        
+        .container4 h1 {
+            margin-top: 300px;
+            font-size: 130px;
+            margin-left: 300px;
+        }
+        
+        .cicekler {
+            display: flex;
+            text-align: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .cicekler .cicek {
+            position: relative;
+            margin-top: 10px;
+            margin-left: 0px;
+            margin-bottom: 20px;
+            padding: 63px;
+            box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.1), -1px -1px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cicekler img:hover {
+            transform: scale(1.1);
+        }
+        
+        .cicekler h3:hover {
+            color: rgb(235, 46, 184);
+            cursor: pointer;
+        }
+        
+        .cicekler h4 {
+            color: rgb(69, 65, 65);
+            font-size: 30px;
+            font-weight: 600;
+        }
+        
+        .cart {
+            position: absolute;
+            width: 358px;
+            height: 50px;
+            left: 0px;
+            right: 0px;
+            bottom: 0px;
+        }
+        
+        .cart a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            transition: opacity 0.8s;
+            opacity: 0;
+        }
+        
+        .cicek:hover a {
+            opacity: 1;
+        }
+        
+        .cicek i {
+            font-size: 23px;
+            margin-left: 133px;
+            margin-top: -465px;
+            position: absolute;
+        }
+        
+        .cicek i:hover {
+            cursor: pointer;
+        }
+        
+        .heart img {
+            margin-top: 80px;
+            width: 800px;
+            height: 200px;
+            margin-left: -540px;
+        }
+        
+        .heart2 img {
+            margin-top: 80px;
+            width: 800px;
+            height: 200px;
+            margin-left: -500px;
+        }
+        
+        .popUpBox {
+            position: fixed;
+            right: 7px;
+            bottom: 5px;
+            z-index: 2;
+        }
+        
+        .popUp {
+            background-color: rgb(250, 213, 233);
+            width: 180px;
+            height: 50px;
+            padding-top: 10px;
+            padding-left: 9px;
+            padding-right: 0px;
+            font-size: 20px;
+            font-family: "Calibri";
+            transform: translateX(100%);
+            animation: moveleft 0.5s linear forwards;
+        }
+        
+        @keyframes moveleft {
+            100% { transform: translateX(0); }
+        }
+        
+        .fa-cart-shopping {
+            font-size: 17px;
+            padding-left: 12px;
+            color: rgb(153, 5, 153);
+        }
+        
+        .popUp::after {
+            content: '';
+            background: rgb(153, 5, 153);
+            height: 6px;
+            width: 100%;
+            position: absolute;
+            left: 0px;
+            bottom: 0px;
+            animation: anim 1.65s linear forwards;
+        }
+        
+        @keyframes anim {
+            100% { width: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <!-- BOUQUET TEXT SECTION -->
+    <div class="popUpBox"></div>
+    <section>
+        <div class="text">
+            <div class="block">
+                <div class="container1">
+                    <h1>Bouquet Options</h1>
+                </div>
+                <div class="container2">
+                    <p>Discover an array of captivating Bouquet Options to add a unique touch to your special moments. From classic roses to vibrant wildflowers, our extensive selection caters to a wide range of tastes. Our skilled florists meticulously
+                        craft each bouquet, ensuring that every flower complements the others, thereby reflecting the emotions of your cherished occasions perfectly.</p>
+                </div>
+                <div class="container3">
+                    <p style="margin-top:180px; margin-left:580px; font-size:19.5px; color:black; font-weight:bold;">
+                        <i>Scroll down to explore our bouquet options</i>
+                    </p>
+                </div>
+                <i class="fa-solid fa-arrow-down" style="margin-top:100px; margin-left:945px; font-size:18px;"></i>
+            </div>
+            <div class="heart">
+                <img src="home_images/heart.png">
+            </div>
+        </div>
+    </section>
+
+    <!-- BOUQUET FLOWERS SECTION -->
+    <section>
+        <div class="cicekler">
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower1.png">
+                <h3>HOT ROMANCE</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Hot Romance','$45.00','bouquet_images/bouquet_flower1.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower2.png">
+                <h3>SUNKISSED</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Sunkissed','$35.00','bouquet_images/bouquet_flower2.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower3.png">
+                <h3>ALWAY RIGHT</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Alway Right','$40.00','bouquet_images/bouquet_flower3.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower4.png">
+                <h3>SWEET DESIRE</h3>
+                <h4>$30.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Sweet Desire','$30.00','bouquet_images/bouquet_flower4.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower5.png">
+                <h3>SUNSET ROSES</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Sunset Roses','$35.00','bouquet_images/bouquet_flower5.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower6.png">
+                <h3>MOONLIGHT</h3>
+                <h4>$25.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Moonlight','$25.00','bouquet_images/bouquet_flower6.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower7.png">
+                <h3>ENCHANTE</h3>
+                <h4>$30.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Enchante','$30.00','bouquet_images/bouquet_flower7.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower8.png">
+                <h3>GOLDEN SUNSET</h3>
+                <h4>$50.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Golden Sunset','$50.00','bouquet_images/bouquet_flower8.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower9.png">
+                <h3>ARIELLA</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Ariella','$35.00','bouquet_images/bouquet_flower9.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower10.png">
+                <h3>LA VIE EN ROSE</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('La Vie En Rose','$40.00','bouquet_images/bouquet_flower10.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower11.png">
+                <h3>CRIMSON ARDOUR</h3>
+                <h4>$60.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Crimson Ardour','$60.00','bouquet_images/bouquet_flower11.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower12.png">
+                <h3>SWEET PEA</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Sweet Pea','$40.00','bouquet_images/bouquet_flower12.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower13.png">
+                <h3>CHOCOLATE JOY</h3>
+                <h4>$55.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Chocolate Joy','$55.00','bouquet_images/bouquet_flower13.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower14.png">
+                <h3>DELECTABLE JOURNEY</h3>
+                <h4>$60.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Delectable Journey','$60.00','bouquet_images/bouquet_flower14.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower15.png">
+                <h3>CHOCOLATE HEAVEN</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Chocolate Heaven','$40.00','bouquet_images/bouquet_flower15.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower16.png">
+                <h3>GOLDEN DEVOTION</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Golden Devotion','$45.00','bouquet_images/bouquet_flower16.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower17.png">
+                <h3>BUNCH OF LOVE</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Bunch of Love','$35.00','bouquet_images/bouquet_flower17.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower18.png">
+                <h3>UNDER THE MISTLETOE</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Under the Mistletoe','$40.00','bouquet_images/bouquet_flower18.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower19.png">
+                <h3>GOLDEN HEART</h3>
+                <h4>$30.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Golden Heart','$30.00','bouquet_images/bouquet_flower19.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower20.png">
+                <h3>TIMELESS DREAM</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Timeless Dream','$35.00','bouquet_images/bouquet_flower20.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower21.jpg">
+                <h3>12 RED ROSES</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('12 Red Roses','$40.00','bouquet_images/bouquet_flower21.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower22.png">
+                <h3>PIXIE PINK</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pixie Pink','$35.00','bouquet_images/bouquet_flower22.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower23.png">
+                <h3>DIVERSE BLOOMS</h3>
+                <h4>$30.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Diverse Blooms','$30.00','bouquet_images/bouquet_flower23.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="bouquet_images/bouquet_flower24.png">
+                <h3>SUNNY SERENADE</h3>
+                <h4>$55.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Sunny Serenade','$55.00','bouquet_images/bouquet_flower24.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM FLOWER BOUQUETS TEXT -->
+
+    <section>
+        <div class="text">
+            <div class="block">
+           
+                <div class="container4">
+                <h1>Premium Bouquet Options</h1>
+                </div>
+
+                <div class="container3">
+                <p style="margin-top:90px; margin-left:560px; font-size:19.5px; color:black; font-weight:bold; "><i>Scroll down to explore our premium bouquet options</i></p> 
+                </div>
+
+                <i class="fa-solid fa-arrow-down" style="margin-top:100px; margin-left:1000px; font-size:18px;"></i>
+            
+            </div>
+
+            <div class="heart2"><img src="home_images/heart.png"></div>
+     
+        </div>
+    </section>
+
+    <!-- PREMIUM FLOWER BOUQUETS -->
+    <div class="cicekler">
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium1.png">
+            <h3>SCARLET NOIR ELEGANCE</h3>
+            <h4>$100.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Scarlet Noir Elegance','$100.00','bouquet_images/bouquet_premium1.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium2.png">
+            <h3>PINK PASSION</h3>
+            <h4>$85.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pink Passion','$85.00','bouquet_images/bouquet_premium2.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium3.png">
+            <h3>STORMY ROMANCE</h3>
+            <h4>$80.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Stormy Romance','$80.00','bouquet_images/bouquet_premium3.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium4.png">
+            <h3>CRIMSON SPLENDOR</h3>
+            <h4>$90.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Crimson Splendor','$90.00','bouquet_images/bouquet_premium4.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:250px; height:260px" src="bouquet_images/bouquet_premium5.png">
+            <h3>PURE ROSES</h3>
+            <h4>$100.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pure Roses','$100.00','bouquet_images/bouquet_premium5.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium6.png">
+            <h3>ROSEATE HARMONY</h3>
+            <h4>$95.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Roseate Harmony','$95.00','bouquet_images/bouquet_premium6.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium7.png">
+            <h3>LOVE'S SWEET</h3>
+            <h4>$75.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Love\'s Sweet','$75.00','bouquet_images/bouquet_premium7.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+        <div class="cicek">
+            <img style="width:230px; height:260px" src="bouquet_images/bouquet_premium8.png">
+            <h3>RED VELVET</h3>
+            <h4>$70.00</h4>
+            <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Red Velvet','$70.00','bouquet_images/bouquet_premium8.png')">Add to cart</a></div>
+            <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+        </div>
+
+    </div>
+  
+
+    <script>
+        function toggleHeartColor(heartIcon) {
+            if (heartIcon.classList.contains("fa-regular")) {
+                heartIcon.classList.remove("fa-regular");
+                heartIcon.classList.add("fa-solid");
+                heartIcon.style.color = "rgb(241, 94, 119)";
+            } else {
+                heartIcon.classList.remove("fa-solid");
+                heartIcon.classList.add("fa-regular");
+                heartIcon.style.color = "black";
+            }
+        }
+        
+        function addToCart(productName, productCost, productImage) {
+            var items = JSON.parse(localStorage.getItem("products")) || [];
+            items.push({
+                name: productName,
+                cost: productCost,
+                image: productImage
+            });
+            localStorage.setItem("products", JSON.stringify(items));
+        
+            var popUpBox = document.querySelector(".popUpBox");
+            var popUp = document.createElement("div");
+            popUp.classList.add("popUp");
+            let message = 'Added to basket <i class="fa-solid fa-cart-shopping"></i>';
+            popUp.innerHTML = message;
+            popUpBox.appendChild(popUp);
+            setTimeout(() => { popUp.remove(); }, 1665);
+        }
+        
+        fetch('header.html')
+          .then(response => response.text())
+          .then(data => {
+              document.getElementById('header-container').innerHTML = data;
+          });
+    </script>
+</body>
+
+</html>

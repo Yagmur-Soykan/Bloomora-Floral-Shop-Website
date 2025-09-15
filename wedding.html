@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Flower</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+
+
+    <style>
+        .text { 
+            width: 1520px; 
+            height: 700px; 
+            margin-left: -10px; 
+            background-color: pink; 
+            display: flex; 
+            justify-content: flex-start; 
+        }
+        
+        .block { 
+            max-width: 900px; 
+        }
+        
+        .block h1 { 
+            margin-top: 280px; 
+            margin-left: 570px; 
+            font-size: 85px; 
+            color: black; 
+            font-family: 'Indie Flower', cursive; 
+            font-family: 'Tangerine', cursive; 
+        }
+        
+        .block p { 
+            margin-top: -30px; 
+            margin-left: 480px; 
+            font-size: 27px; 
+            margin-bottom: -120px; 
+            color: black; 
+        }
+        
+        .container1 { 
+            width: 1000px; 
+        }
+        
+        .container2 { 
+            text-align: center; 
+            display: flex; 
+            margin-left: -90px; 
+            width: 1300px; 
+        }
+        
+        .container3 { 
+            width: 1200px; 
+        }
+        
+        .cicekler { 
+            display: flex; 
+            text-align: center; 
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+        }
+        
+        .cicekler .cicek { 
+            position: relative; 
+            margin-top: 10px; 
+            margin-left: 0px; 
+            margin-bottom: 20px; 
+            padding: 63px; 
+            box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.1), 
+                        -1px -1px 8px rgba(0, 0, 0, 0.1); 
+        }
+        
+        .cicekler img:hover { 
+            transform: scale(1.1); 
+        }
+        
+        .cicekler h3:hover { 
+            color: rgb(235, 46, 184); 
+            cursor: pointer; 
+        }
+        
+        .cicekler h4 { 
+            color: rgb(69, 65, 65); 
+            font-size: 30px; 
+            font-weight: 600; 
+        }
+        
+        .cart { 
+            position: absolute; 
+            width: 358px; 
+            height: 50px; 
+            left: 0px; 
+            right: 0px; 
+            bottom: 0px; 
+        }
+        
+        .cart a { 
+            color: white; 
+            text-decoration: none; 
+            font-size: 25px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.8); 
+            transition: opacity 0.8s; 
+            opacity: 0; 
+        }
+        
+        .cicek:hover a { 
+            opacity: 1; 
+        }
+        
+        .cicek i { 
+            font-size: 23px; 
+            margin-left: 133px; 
+            margin-top: -465px; 
+            position: absolute; 
+        }
+        
+        .cicek i:hover { 
+            cursor: pointer; 
+        }
+        
+        .heart img { 
+            margin-top: 80px; 
+            width: 800px; 
+            height: 200px; 
+            margin-left: -500px; 
+        }
+        
+        .popUpBox { 
+            position: fixed; 
+            right: 7px; 
+            bottom: 5px; 
+            z-index: 2;  
+        }
+        
+        .popUp { 
+            background-color: rgb(250, 213, 233); 
+            width: 180px; 
+            height: 50px; 
+            padding-top: 10px; 
+            padding-left: 9px; 
+            padding-right: 0px; 
+            font-size: 20px; 
+            font-family: "Calibri"; 
+            transform: translateX(100%); 
+            animation: moveleft 0.5s linear forwards; 
+        }
+        
+        @keyframes moveleft { 
+            100% { 
+                transform: translateX(0); 
+            } 
+        }
+        
+        .fa-cart-shopping { 
+            font-size: 17px; 
+            padding-left: 12px; 
+            color: rgb(153, 5, 153); 
+        }
+        
+        .popUp::after { 
+            content: ''; 
+            background: rgb(153, 5, 153); 
+            height: 6px; 
+            width: 100%; 
+            position: absolute; 
+            left: 0px; 
+            bottom: 0px; 
+            animation: anim 1.65s linear forwards; 
+        }
+        
+        @keyframes anim { 
+            100% { 
+                width: 0; 
+            } 
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <!-- WEDDING TEXT SECTION -->
+    <div class="popUpBox"></div>
+    <section>
+        <div class="text">
+            <div class="block">
+                <div class="container1">
+                    <h1>Wedding Flowers</h1>
+                </div>
+                <div class="container2">
+                    <p>Make your wedding day even more special with our stunning Wedding Flowers. Our carefully selected blooms are designed to enhance the beauty and romance of your celebration. From timeless roses to vibrant orchids, our range offers something
+                        for every style and theme. Let our Wedding Flowers add a touch of natural elegance to your event, creating an atmosphere that's as unforgettable as your love story.</p>
+                </div>
+                <div class="container3">
+                    <p style="margin-top:180px; margin-left:617px; font-size:19.5px; color:black; font-weight:bold; "><i>Scroll down to explore our wedding flowers</i></p>
+                </div>
+                <i class="fa-solid fa-arrow-down" style="margin-top:100px; margin-left:980px; font-size:18px;"></i>
+            </div>
+            <div class="heart">
+                <img src="home_images/heart.png">
+            </div>
+        </div>
+    </section>
+
+    <!-- WEDDING FLOWERS SECTION -->
+    <section>
+        <div class="cicekler">
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower1.jpg" alt="Autumnal Pinecone">
+                <h3>Autumnal Pinecone</h3>
+                <h4>$60.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Autumnal Pinecone','$60','wedding_images/wedding_flower1.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower2.png" alt="Ruby & Pearl">
+                <h3>Ruby & Pearl</h3>
+                <h4>$55.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Ruby & Pearl','$55','wedding_images/wedding_flower2.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower3.jpg" alt="Amethyst Garden">
+                <h3>Amethyst Garden</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Amethyst Garden','$40','wedding_images/wedding_flower3.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower4.png" alt="Aqua Marine Blooms">
+                <h3>Aqua Marine Blooms</h3>
+                <h4>$50.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Aqua Marine Blooms','$50','wedding_images/wedding_flower4.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower5.png" alt="Blush Pink">
+                <h3>Blush Pink</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Blush Pink','$35','wedding_images/wedding_flower5.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower6.png" alt="Tangerine Blossom">
+                <h3>Tangerine Blossom</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Tangerine Blossom','$40','wedding_images/wedding_flower6.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower7.jpg" alt="Burgundy Roses">
+                <h3>Burgundy Roses</h3>
+                <h4>$65.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Burgundy Roses','$65','wedding_images/wedding_flower7.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower8.jpg" alt="Ivy Elegance">
+                <h3>Ivy Elegance</h3>
+                <h4>$50.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Ivy Elegance','$50','wedding_images/wedding_flower8.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower9.png" alt="Tranquil Triad">
+                <h3>Tranquil Triad</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Tranquil Triad','$40','wedding_images/wedding_flower9.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower10.png" alt="Summer Radiance">
+                <h3>Summer Radiance</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Summer Radiance','$45','wedding_images/wedding_flower10.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower11.png" alt="Fields of Sunshine">
+                <h3>Fields of Sunshine</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Fields of Sunshine','$35','wedding_images/wedding_flower11.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower12.jpg" alt="Garden Variety">
+                <h3>Garden Variety</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Garden Variety','$40','wedding_images/wedding_flower12.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower13.png" alt="Fiery Harmony">
+                <h3>Fiery Harmony</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Fiery Harmony','$35','wedding_images/wedding_flower13.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower14.png" alt="Mauve And Magenta">
+                <h3>Mauve And Magenta</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Mauve And Magenta','$40','wedding_images/wedding_flower14.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower15.jpg" alt="Woodland Touches">
+                <h3>Woodland Touches</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Woodland Touches','$45','wedding_images/wedding_flower15.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower16.png" alt="Blue Sky And Clouds">
+                <h3>Blue Sky And Clouds</h3>
+                <h4>$50.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Blue Sky And Clouds','$50','wedding_images/wedding_flower16.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower17.jpg" alt="Pale Pink Mix">
+                <h3>Pale Pink Mix</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pale Pink Mix','$45','wedding_images/wedding_flower17.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower18.jpg" alt="Pastel Symphony">
+                <h3>Pastel Symphony</h3>
+                <h4>$40.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pastel Symphony','$40','wedding_images/wedding_flower18.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower19.png" alt="Pure Blooms">
+                <h3>Pure Blooms</h3>
+                <h4>$35.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Pure Blooms','$35','wedding_images/wedding_flower19.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower20.jpg" alt="Enchanted Aurora">
+                <h3>Enchanted Aurora</h3>
+                <h4>$30.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Enchanted Aurora','$30','wedding_images/wedding_flower20.jpg')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower21.png" alt="Chromatic Burst">
+                <h3>Chromatic Burst</h3>
+                <h4>$45.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Chromatic Burst','$45','wedding_images/wedding_flower21.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower22.png" alt="Celestial Dream">
+                <h3>Celestial Dream</h3>
+                <h4>$50.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Celestial Dream','$50','wedding_images/wedding_flower22.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower23.png" alt="Glimmering Roses">
+                <h3>Glimmering Roses</h3>
+                <h4>$60.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Glimmering Roses','$60','wedding_images/wedding_flower23.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+            <div class="cicek">
+                <img style="width:230px; height:260px" src="wedding_images/wedding_flower24.png" alt="Glided Red Roses">
+                <h3>Glided Red Roses</h3>
+                <h4>$75.00</h4>
+                <div class="cart"><a href="javascript:void(0);" onclick="addToCart('Glided Red Roses','$75','wedding_images/wedding_flower24.png')">Add to cart</a></div>
+                <i class="fa-regular fa-heart" onclick="toggleHeartColor(this)"></i>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function toggleHeartColor(heartIcon) {
+            if (heartIcon.classList.contains("fa-regular")) { 
+                heartIcon.classList.remove("fa-regular");
+                heartIcon.classList.add("fa-solid");
+                heartIcon.style.color = "rgb(241, 94, 119)"; 
+            } else {
+                heartIcon.classList.remove("fa-solid");
+                heartIcon.classList.add("fa-regular");
+                heartIcon.style.color = "black"; 
+            }
+          }
+    
+          function addToCart(productName,productCost,productImage)
+          {
+              var items = JSON.parse(localStorage.getItem("products")) || [];
+              items.push({
+                name: productName,
+                cost: productCost,
+                image: productImage
+              })
+              localStorage.setItem("products", JSON.stringify(items));
+    
+              var popUpBox = document.querySelector(".popUpBox");
+              var popUp = document.createElement("div");
+              popUp.classList.add("popUp");
+              let message = 'Added to basket <i class="fa-solid fa-cart-shopping"></i> ';
+              popUp.innerHTML = message;
+              popUpBox.appendChild(popUp);
+              setTimeout(()=>{ popUp.remove(); },1665);
+          }
+    
+          fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+              document.getElementById('header-container').innerHTML = data;
+          });
+    </script>
+</body>
+
+</html>

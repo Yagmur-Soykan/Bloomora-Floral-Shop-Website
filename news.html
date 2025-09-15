@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
+
+
+    <style>
+        body{
+            overflow-x: hidden;
+            /*Bu stil kodu sayesinde yatay kaydırma engellenecek ve sağa kaydırıldığında arkaplanın beyazlaşması 
+            ve yatay kaydırma çubuğunun görünmesi de önlenecektir.*/
+        }
+  
+        
+        .firstNew{
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:rgba(6,5,3,255);
+            width:1578px;
+            height:715px;
+            margin-left:-60px;
+        }
+
+        .new1 img{
+            margin-top:80px;
+            margin-left:100px;
+            width:670px;
+            height:460px;
+            
+        }
+
+        .new1Text{
+            width:680px;
+            height:360px;
+            margin-top:-115px;
+            margin-right:70px;
+            font-size:18px;
+            font-family:'Courier New', Courier, monospace;
+        }
+
+        .new1Text h1{
+            margin-top:30px;
+            color:white;
+        }
+
+        .new1Text i{
+            color:white;
+        }
+
+        .new1Text p{
+            display:inline-block;
+            color:white;
+        }
+       
+        
+        .secondNew{
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:rgba(168,170,158,255);
+            width:1578px;
+            height:730px;
+            margin-left:-10px;
+            
+        }
+
+        .new2 img{
+            margin-top:-60px;
+            margin-left:45px;
+            width:670px;
+            height:500px;
+            
+        }
+
+        .new2Text{
+            width:680px;
+            height:470px;
+            margin-top:-245px;
+            margin-right:120px;
+            font-size:18px;
+            font-weight:bold;
+            font-family:'Courier New', Courier, monospace;
+        }
+
+        .new2Text h1{
+            margin-top:60px;
+            color:black; 
+        }
+
+        .new2Text p{
+            display:inline-block;
+            color:black;
+        }
+
+        .new2Text i{
+            color:black;
+        }
+
+        .thirdNew{
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:rgba(20,8,2,255);
+            width:1578px;
+            height:660px;
+            margin-left:-10px;
+        }
+
+        .new3 img{
+            margin-top:0px;
+            margin-left:45px;
+            width:670px;
+            height:500px;
+            
+        }
+
+        .new3Text{
+            width:680px;
+            height:360px;
+            margin-top:-215px;
+            margin-right:120px;
+            font-size:18px;
+            font-weight:bold;
+            font-family:'Courier New', Courier, monospace;
+        }
+
+        .new3Text h1{
+            color:white;
+        }
+
+        .new3Text p{
+            display:inline-block;
+            color:white;
+        }
+
+        .new3Text i{
+            color:white;
+        }
+
+        .comment i{
+            margin-left:690px;
+            margin-top:15px;
+            margin-right:10px;
+            font-size:17px;
+        }
+
+        .comment {
+            display:flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment a{
+            color:white;
+            text-decoration: none;
+            font-weight:bold;
+            margin-right:-50px;
+            margin-top:-4px;
+        }
+
+        .comment a:hover{
+            color:red;
+            
+        }
+
+        .comment i:hover{
+            color:red;
+            
+        }
+
+        .comment2 i{
+            margin-left:690px;
+            margin-top:-10px;
+            margin-right:10px;
+            font-size:17px;
+        }
+
+        .comment2 {
+            display:flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment2 a{
+            color:black;
+            text-decoration: none;
+            font-weight:bold;
+            margin-right:-55px;
+            margin-top:5px;
+            
+        }
+
+        .comment2 a:hover{
+            color:rgb(10, 10, 114);
+            
+        }
+
+        .comment2 i:hover{
+            color:rgb(10, 10, 114);
+            
+        }
+
+        .comment3 i{
+            color:white;
+            margin-left:620px;
+            margin-right:10px;
+            font-size:17px;
+        }
+
+        .comment3 {
+            display:flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment3 a{
+            color:white;
+            text-decoration: none;
+            font-weight:bold;
+            margin-right:-125px;
+            margin-top:-10px;
+            
+        }
+
+        .comment3 a:hover{
+            color:orangered;
+            
+        }
+
+        .comment3 i:hover{
+            color:orangered;
+            
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <!-- NEW 1 -->
+    <section id="one" class="firstNew">
+        <div class="new1"><img src="news_images/news1.jpg"></div>
+
+        <div class="new1Text">
+            <h1>Flower Workshop: Create Stunning Bouquets</h1>
+            <p>In this hands-on workshop, you'll learn the secrets of floral composition, from selecting the perfect blossoms to arranging them in captivating designs. Our expert instructors will guide you through various techniques, teaching you how to
+                balance colors, sizes, and textures to create arrangements that reflect your unique style.</p>
+            <p>The workshop duration is approximately 3 hours, ensuring you have ample time to refine your skills and take home a creation that will brighten your space for days to come.</p>
+
+            <i class="fa-regular fa-calendar-check"></i>
+            <p style="padding-left:10px;">Every Wednesday</p>
+            <br>
+            <i class="fa-regular fa-clock"></i>
+            <p style="padding-left:10px;">12.00 PM</p>
+            <br>
+            <i class="fa-solid fa-ticket"></i>
+            <p style="padding-left:10px;">Workshop Fee: $50 ( All materials included.)</p>
+
+            <div class="comment">
+                <a href="comments1.html"><i class="fa-regular fa-comment" ></i>4</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- NEW 2 -->
+
+    <section id="two" class="secondNew">
+        <div class="new2"><img src="news_images/news2.jpg"></div>
+
+        <div class="new2Text">
+            <h1>The Language of Flowers: Unveiling Hidden Messages in Every Peta</h1>
+
+            <p>Listening to the silent narrative of a flower and deciphering its language transforms into a unique experience. In our "Unlocking the Secrets of Flowers" workshop, we are opening the doors to this enigmatic world that not only appeals to your
+                eyes but also touches your heart. </p>
+            <p>In this exclusive event, an expert guide will reveal the language and symbolic meanings of flowers. After an engaging presentation, you'll closely examine each petal and listen to their whispered stories. Through hands-on practice, you'll
+                interpret the emotions conveyed by the flowers you hold, allowing you to appreciate their beauty and delve into their profound meanings.</p>
+
+            <i class="fa-regular fa-calendar-check"></i>
+            <p style="padding-left:10px;">Every Friday</p>
+            <br>
+            <i class="fa-regular fa-clock"></i>
+            <p style="padding-left:10px;">14.00 PM</p>
+
+            <i class="fa-solid fa-ticket" style="margin-left:40px;"></i>
+            <p style="padding-left:10px;">Workshop Fee: $20 ( All materials included.)</p>
+
+            <div class="comment2">
+                <a href="comments2.html"><i class="fa-regular fa-comment" ></i>3</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW 3 -->
+
+    <section id="three" class="thirdNew">
+        <div class="new3"><img src="news_images/news3.jpg"></div>
+
+        <div class="new3Text">
+            <h1>Petals in Poetry: How Flowers Have Inspired Art and Literature Throughout History</h1>
+
+            <p>Embark on a captivating journey through the artistic world of "Petals in Poetry." In this workshop, we'll immerse ourselves in the profound impact of flowers on renowned art and literature. Delve into the delicate petals that symbolize love
+                and explore themes of rebirth and melancholy, transcending cultures and eras.</p>
+            <p>As part of the experience, engaging discussions and interactive activities await. You'll have the chance to converse with fellow participants and experts, unraveling the stories hidden within petals. We'll explore timeless poems and delve
+                into masterpieces of old, discovering how artists of the past were inspired by nature's elegance.</p>
+
+            <i class="fa-regular fa-calendar-check"></i>
+            <p style="padding-left:10px;">Every Monday</p>
+            <br>
+            <i class="fa-regular fa-clock"></i>
+            <p style="padding-left:10px;">16.00 PM</p>
+
+            <i class="fa-solid fa-ticket" style="margin-left:40px;"></i>
+            <p style="padding-left:10px;">Free of Charge</p>
+
+            <div class="comment3">
+                <a href="comments3.html"><i class="fa-regular fa-comment" ></i>2</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('header-container').innerHTML = data;
+        });
+    </script>
+
+</body>
+
+</html>

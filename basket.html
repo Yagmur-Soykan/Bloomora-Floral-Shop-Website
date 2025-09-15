@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
+
+
+    <style>
+        body {
+              overflow-x: hidden; /* Yatay scroll bar'ı gizler */
+              background-color:rgb(247, 195, 231);
+          }
+                
+          .products{
+                background-color:white;
+                width:68%;
+                margin-top:150px;  
+                margin-right:35px;
+                border:1px solid black;   
+                border-radius:20px;   
+                text-align:center;
+          }
+        
+          .flower{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:20px;
+          }
+    
+          .picture{
+                height:150px;
+                width:140px;
+          }
+         
+          .products h1{
+                display:inline-block;  
+          }
+    
+          .hesap{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+          }
+          
+          .hesap i{
+            font-size:25px;
+            padding:15px;
+            cursor:pointer;
+          }
+          
+          .number{
+             display:inline-block;
+             border:2px solid black;
+             width:40px;
+             height:25px;
+             text-align:center;
+             font-size:25px;
+    
+          }
+    
+          .fa-circle-minus:focus, .fa-circle-plus:focus {
+             outline: none;
+           }
+    
+          .fa-trash-can{
+             font-size:25px;
+             margin-right:20px;
+             cursor:pointer;
+          }
+    
+          .fa-trash-can:hover{
+             color:rgb(251, 123, 144);
+          }
+    
+          .fa-frown{
+             font-size:35px;
+             color:rgb(215, 76, 109);
+             display:block;
+             text-align: center;
+             margin-bottom:10px;
+          }
+    
+          .noItems{
+             color:rgb(53, 48, 49);
+          }
+    
+          .orderSummary{
+             background-color:white;
+             width:25%;
+             height:380px;
+             margin-top:150px;
+             border:1px solid black;
+             border-radius:20px;
+          }
+    
+          .container{
+             display:flex;
+             justify-content:center;
+             margin:20px auto 0; 
+            /* bu özellik alt divlere yani .products ve orderSummary'e de
+            etki edecek. Yani auto ile sağ ve sol kenar boşlukları otomatik olarak ayarlanacak. */
+          }
+    
+          .sumTitle{
+             margin-left:20px;
+             font-family:"Calibri";
+             color:rgb(187, 3, 141);
+          }
+    
+          .productsCost{
+             font-size:25px;
+             margin-left:20px;
+             font-family:"Calibri";
+             font-weight:bold;
+             color:rgb(92, 86, 86);
+             
+          }
+    
+          .span1{
+            margin-left:20px;
+          }
+    
+          .cargoCost{
+             font-size:25px;
+             margin-left:20px;
+             font-family:"Calibri";
+             font-weight:bold;
+             color:rgb(92, 86, 86);
+          }
+    
+          .span2{
+            margin-left:52px;
+          }
+    
+          .totalCost{
+             font-size:25px;
+             padding-left:20px;
+             font-family:"Calibri";
+             font-weight:bold;
+             background-color: rgb(255, 187, 241); 
+          }
+    
+          .span3{
+            margin-left:60px;
+          }
+    
+          .complete{
+             width:55%;
+             height:40px;
+             margin:50px auto 0;
+             display:flex;
+             justify-content:center;
+             align-items:center;
+             background-color: rgb(187, 3, 141);
+             color:white;
+             font-family:"Calibri";
+             font-size:18px;
+             border-radius:20px;
+             cursor:pointer;
+          }
+    
+          .complete:hover{
+             background-color:rgb(225, 111, 179);
+          }
+    
+          .freeShip{
+             text-align:center;
+             font-size:15px;
+             margin-top:25px;
+          }
+    
+          .popUp{
+             background-color: white;
+             position:fixed;
+             /*position: fixed; kullanılmazsa, bir öğe normal akış içinde davranır ve sayfa içeriği ile birlikte aşağıya doğru kayar. 
+             Ancak position: fixed; kullanıldığında, öğe sabit bir konumda belirlenir ve sayfa akışından bağımsızdır. 
+             Bu durumda, öğenin konumu tarayıcı penceresine göre belirlenir, yani tarayıcı penceresinin içerisinde istenilen yere 
+             yerleştirilebilir. Bu nedenle, öğe diğer içeriklerin üstünde kalır ve sayfanın herhangi bir yerinde görüntülenebilir.*/
+             top: 2%; 
+             left: 50%; 
+             width:50%;
+             height:280px;
+             transform: translate(-50%, -50%) scale(0.3);
+             /*top: 50%; ve left: 50%; kullanılarak bir öğe ekranın ortasına yerleştirildiğinde, 
+             öğenin sol üst köşesi ekranın tam ortasına gelir.
+              Ancak genellikle öğenin tam ortasının ekranın tam ortasına gelmesini istiyoruz.
+             İşte burada translate(-50%, -50%); devreye giriyor.*/
+             z-index:999; 
+             visibility:hidden;
+             transition: transform 0.4s, top 0.4s;
+             /*geçiş özellikleri uygulandı aşağıdaki sınıfta görüldüğü gibi
+             transform ve top özellikleri değişecek bu değişim süreleri beilrtiliyor*/
+             border:1px solid black;
+             border-radius:20px;
+             padding:20px;
+             display:flex;
+          }
+    
+            .openPopup{
+             visibility:visible;
+             top:50%;
+             transform:translate(-50%,-50%)scale(1);
+          }
+    
+          .cardInformation{
+             padding-left:10px;
+          }
+          
+          .card{
+            width:75%;
+            height:156px;
+            margin:auto 0;
+            border-radius:20px;
+            border:1px solid gray;
+            background-color: white;
+            padding:15px;
+            box-shadow: 0px 7px 5px rgba(0, 0, 0, 0.3);
+          }
+    
+          .cardTypes{
+             width:11%;
+             height:25px;
+             padding:0px;
+             margin-right:3px;    
+             cursor:pointer;
+          }
+          
+          .selectedCard{
+             border:3px solid rgb(231, 6, 6);
+          }
+    
+          .card img{
+             width:100%;
+             height:100%;
+          }
+    
+          .input1{
+             outline:none;
+             border:none;
+             border-bottom:1px solid rgb(63, 57, 57);
+             height:40px;
+             width:97%;
+             font-size:18px;
+             display:block;
+             
+          }
+         
+         
+          .card p{
+             display:inline-block;
+             font-size:25px;
+             font-weight: bolder;
+          }
+    
+          .card2{
+             display:flex;
+             justify-content:space-between;
+          }
+    
+          .card2 input{
+             outline:none;
+             border:none;
+             border-bottom:1px solid rgb(63, 57, 57);
+             height:40px;
+             width:20%;
+             font-size:18px;
+             
+          }
+    
+          .cvv{
+             margin-top:18px;
+             margin-right:5px;
+          }
+    
+          .personalInformation{
+             width:70%;
+    
+          }
+    
+          .input2{
+             width:36%;
+             border-radius:40px;
+             margin-bottom:15px;
+             margin-right:27px;
+             height:33px;
+             padding-left:10px;
+             font-size:17px;
+             border:1px solid gray;
+             box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);
+          }
+    
+          .input3{
+             width:86.5%;
+             border-radius:40px;
+             margin-bottom:15px;
+             height:33px;
+             padding-left:10px;
+             font-size:17px;
+             border:1px solid gray;
+             box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.3);
+            
+          }
+    
+          .pay{
+             width:40%;
+             margin:0px auto 0;
+             border-radius:40px;
+             height:35px;
+             font-size:17px;
+             background-color: rgb(191, 3, 138);
+             color:white;
+             cursor:pointer;
+             
+          }
+    
+          .pay:hover{
+             background-color:rgb(225, 111, 179);
+          }
+    
+          .popUp h2{
+             color:rgb(88, 88, 88);
+          }
+    
+          .orderReceived{
+             background-color: white;
+             position:fixed;
+             top: 50%; 
+             left: 50%; 
+             width:50%;
+             height:250px;
+             transform: translate(-50%, -50%) scale(1);
+             z-index:999; 
+             border:1px solid black;
+             border-radius:20px;
+             padding:10px;
+          }
+    
+          .receivedText{
+             margin-top:30px;
+             text-align:center;
+             color:rgb(88, 88, 88);
+          }
+    
+          .fa-circle-check{
+             color:green;
+             font-size:50px;
+             margin-top:45px;
+             text-align: center; /* İkonu yatayda ortala */
+             display: block;
+          }
+    
+          .fa-xmark{
+             font-size:25px;
+             display:block;
+             text-align:right;
+             cursor:pointer;
+          }
+    
+          .popUp i{
+             font-size:25px;
+             display:block;
+             text-align:right;
+             cursor:pointer;
+             color:rgb(88, 88, 88);
+          }
+    
+          .blurred{
+             filter:blur(25px);
+          }
+    
+          .loading{
+             width:120px;
+             height:120px;
+             margin-left:42%;
+             margin-top:10px;
+             
+          }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <div class="container">
+        <div class="products">
+            <!--  <div class = "flower">
+            <img class= "picture" src="https://media.istockphoto.com/id/968517082/photo/peony-bunch-isolated-on-white-background.webp?b=1&s=170667a&w=0&k=20&c=4Uj34dk9zHwwlGYBcm4Yc8Y_c3Lpa1GNM-Thp1OcVpI=">
+            <h1 id="flowerName">Flower Name</h1>
+            <h1 class ="flowerCost">40$</h1>
+
+            <div class = "hesap">
+                <i class="fa-solid fa-circle-minus"></i>
+                <p class = "number">5</p>
+                <i class="fa-solid fa-circle-plus"></i>
+            </div>
+
+            <i class="fa-solid fa-trash-can"></i>
+
+         </div> -->
+
+        </div>
+
+        <!-- <div class="orderSummary">
+         <h1 class="sumTitle">Order Summary</h1>
+         <p class="productsCost">Products<span class = "span1">453.00$</span></p>
+         <p class="cargoCost">Cargo<span class = "span2">40$</span></p>
+         <p class="totalCost">Total<span class = "span3">40$</span></p>
+         <button class="complete">Complete the purchase</button>
+         <p class="freeShip"><i>Free shipping for orders over $100.</i></p>
+      </div> -->
+
+
+
+        <div class="popUp">
+            <div class="cardInformation">
+                <h2>Card information</h2>
+                <div class="card">
+                    <button class="cardTypes"><img src="basket_images/visa.png"></button>
+                    <button class="cardTypes"><img src="basket_images/mastercard.png"></button>
+                    <button class="cardTypes"><img src="basket_images/americanExpress.png"></button>
+                    <input class="input1" type="number" placeholder="Card Number">
+                    <div class="card2">
+                        <div>
+                            <input type="number" placeholder="MM">
+                            <p>/</p>
+                            <input type="number" placeholder="YY">
+                        </div>
+                        <input class="cvv" type="password" placeholder="CVV">
+                    </div>
+                </div>
+            </div>
+            <div class="personalInformation">
+                <h2>Personal Information</h2>
+                <input class="input2" type="text" placeholder="First Name">
+                <input class="input2" type="text" placeholder="Last Name">
+                <input class="input3" type="text" placeholder="Address">
+                <input class="input3" type="number" placeholder="Phone Number">
+                <button class="pay">Pay</button>
+            </div>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+
+
+        <script>
+            var products = document.querySelector(".products");
+            var totalCost = 0;
+            var orderDiv;
+            
+           
+            document.addEventListener("DOMContentLoaded", function()
+            {
+                 var items = JSON.parse(localStorage.getItem("products")) || [];
+                 
+                 if(items.length == 0)
+                    {
+                       var empty = document.createElement("h1");
+                       empty.classList.add("noItems");
+                       empty.textContent = "There are no items in your basket";
+                       products.appendChild(empty);
+        
+                       var sadIcon = document.createElement("i");
+                       sadIcon.classList.add("far","fa-frown");
+                       products.appendChild(sadIcon);
+                      
+                    }
+        
+                    else
+                    {
+                       items.forEach(function (product) {
+                       displayProduct(product.name, product.cost, product.image);
+                       totalCost += parseInt(product.cost.substring(1));
+                       });
+                       displayTotal(totalCost);
+                    }
+            });
+         
+            function displayProduct(productName, productCost, productImage)
+            {
+        
+                var iconClick = 0;
+                
+                var flowerDiv = document.createElement("div");
+                flowerDiv.classList.add("flower");
+                products.appendChild(flowerDiv);
+        
+                var image = document.createElement("img");
+                image.classList.add("picture")
+                image.src = productImage;
+                flowerDiv.appendChild(image);
+        
+                var title = document.createElement("h1");
+                title.classList.add("flowerName");
+                title.textContent = productName;
+                flowerDiv.appendChild(title);
+        
+                var price = document.createElement("h1");
+                price.classList.add("flowerCost");
+                price.textContent = productCost;
+                flowerDiv.appendChild(price);
+        
+                var hesapDiv = document.createElement("div");
+                hesapDiv.classList.add("hesap");
+                flowerDiv.appendChild(hesapDiv);
+        
+                var unit = document.createElement("p"); 
+                unit.textContent ="1";
+        
+                var minusIcon = document.createElement("i");
+                minusIcon.classList.add("fa","fa-circle-minus");
+                hesapDiv.appendChild(minusIcon);
+        
+                 minusIcon.addEventListener("click", event => {
+                    
+                    if(parseInt(unit.textContent) > 0){
+                    iconClick++;
+                    unit.textContent = parseInt(unit.textContent) - 1;  
+                    var numericPart = productCost.substring(1) /* $55 stringinin sadece 55 sayı kısmını almamk için substring kullandık*/
+                    /* bu şekild 0.indexi yani $ işaretini almayacak 1.index'ten başlayıp, sona kadar gidecek*/
+                    newPrice = (parseInt(numericPart) * parseInt(unit.textContent)); 
+                    price.textContent = newPrice + "$";
+                    totalCost -= parseInt(numericPart); 
+                    updateFees(totalCost); 
+                    }
+                 });
+        
+               /* yukarıda oluşturduk ki minus fonkundan ulaşılabilsin */
+                unit.classList.add("number");
+                hesapDiv.appendChild(unit);
+                 
+                var plusIcon = document.createElement("i");
+                plusIcon.classList.add("fa","fa-circle-plus");
+                hesapDiv.appendChild(plusIcon);
+                
+                var newPrice;
+        
+                 plusIcon.addEventListener("click", event => {
+                    iconClick++;
+                    unit.textContent = parseInt(unit.textContent) + 1;  
+                    var numericPart = productCost.substring(1);
+                    newPrice = (parseInt(numericPart) * parseInt(unit.textContent)); 
+                    price.textContent = newPrice + "$";
+                    totalCost += parseInt(numericPart); 
+                    updateFees(totalCost); 
+                   
+                 });
+        
+                var trash = document.createElement("i");
+                trash.classList.add("fa","fa-trash-can");
+                flowerDiv.appendChild(trash);
+        
+                trash.addEventListener("click", event =>{
+                    flowerDiv.remove();
+        
+                    var items = JSON.parse(localStorage.getItem("products")) || [];
+        
+                    var index = items.findIndex(function(product)
+                    {
+                       return product.name === productName && product.cost === productCost && product.image === productImage;
+                    });
+        
+                    
+                    if(index !== -1)
+                    {
+                       items.splice(index,1);
+                       localStorage.setItem("products",JSON.stringify(items));
+                       
+                         if(iconClick >= 1){
+                          totalCost -= newPrice;
+                         
+                         }
+        
+                         else{
+                          totalCost -= parseInt(productCost.substring(1));
+                         }
+        
+                         updateFees(totalCost);
+        
+                       if(items.length == 0)
+                       {
+                          var empty = document.createElement("h1");
+                          empty.classList.add("noItems");
+                          empty.textContent = "There are no items in your basket";
+                          products.appendChild(empty);
+        
+                          var sadIcon = document.createElement("i");
+                          sadIcon.classList.add("far","fa-frown");
+                          products.appendChild(sadIcon);
+                          
+                          orderDiv.style.display ="none";
+                      
+                          /*DOMContentLoaded olayı her zaman yalnızca bir kez tetiklenir, yani sayfa içeriği yüklendiğinde bir kez çalışır.
+                           Yani ne zaman sepet ikonuna tıklasak DOM sadece bir kez çalışacak. Örneğin; sepetteyiz DOM calıştı, daha sonra
+                           ürün sayfasına gidip sepete tekrar geldik DOM yine 1 kez calısacak.
+                           Ancak, sayfa içeriğindeki değişiklikler veya kullanıcı etkileşimler (trash butonu gibi) ,
+                           DOMContentLoaded olayının tekrar tetiklenmesine neden olmaz.
+                           Bu nedenle bu etkileşimlerin olduğu bölümlerde tekrar kontrol yapmak önemlidir.*/
+                       }
+                    }
+        
+                });
+        
+            }
+            
+            var span1,span2,span3; /* bunları iki fonksiyonda da kullanacağım için dışarda tanımlıyorum*/
+            var payButton;
+            function displayTotal(wholeCharge){
+              
+              /*Ana ekranı oluşturma*/
+              var container = document.querySelector(".container"); 
+              orderDiv= document.createElement("div"); /*yukarıdaki fonksiyonda da kullanacağım için en yukarda tanımladım*/
+              orderDiv.classList.add("orderSummary");
+              container.appendChild(orderDiv);
+        
+              /*Başlık oluşturma*/
+              var sumTitle= document.createElement("h1");
+              sumTitle.classList.add("sumTitle");
+              sumTitle.textContent = "Order Summary";
+              orderDiv.appendChild(sumTitle);
+        
+              /*Ürün fiyatları gösterme*/
+              var productsCost= document.createElement("p");
+              productsCost.classList.add("productsCost");
+              productsCost.textContent = "Products";
+              orderDiv.appendChild(productsCost);
+        
+              span1= document.createElement("span");
+              span1.classList.add("span1");
+              span1.textContent = "$" + wholeCharge;
+              productsCost.appendChild(span1);
+        
+              /*Kargo fiyatı gösterme*/
+              var cargoCost= document.createElement("p");
+              cargoCost.classList.add("cargoCost");
+              cargoCost.textContent = "Cargo";
+              orderDiv.appendChild(cargoCost);
+        
+              span2 = document.createElement("span");
+              span2.classList.add("span2");
+                 if(wholeCharge >= 100)
+                 {
+                    span2.textContent = "$0";
+                 }
+        
+                 else{
+                    span2.textContent = "$10";
+                 }
+              cargoCost.appendChild(span2);
+        
+              /*Toplam ücreti gösterme*/
+              var totalCost= document.createElement("p");
+              totalCost.classList.add("totalCost");
+              totalCost.textContent = "Total";
+              orderDiv.appendChild(totalCost);
+        
+              span3= document.createElement("span");
+              span3.classList.add("span3");
+        
+              var totalFee;
+              
+              if(span2.textContent === "$10")
+              {
+                 totalFee = wholeCharge + 10;
+              }
+        
+              else{
+                 totalFee = wholeCharge;
+              }
+              
+              span3.textContent = "$"+ totalFee.toString();
+              totalCost.appendChild(span3);
+        
+              
+        
+              /*Butonu gösterme*/
+              var completeBtn= document.createElement("button");
+              completeBtn.classList.add("complete");
+              completeBtn.textContent = "Complete the purchase";
+              orderDiv.appendChild(completeBtn);
+         
+              let popup = document.querySelector(".popUp");
+              completeBtn.addEventListener("click", event=>{
+        
+                    /*PopUp'ın stil özelliklerini ve sınıflarını sıfırlama;*/
+                    popup.style.display = "flex";
+                    popup.classList.remove("openPopup");
+                    payButton.textContent = "Pay "+ span3.textContent;
+        
+                    /*crossMark ile popup --display none= ediliyor. Bu nedenle 2.kez
+                    tıklandığında display'i eski haline döndürdük. Ayrıca ikinci kez
+                    tıklamada zaten openUp sınıfına sahip olduğu için efektli bir şekilde
+                    ekrana yansımaz. Bu nedenle bu sınıfı kaldırıp tekrar ekliyoruz 
+                    (efektin tekrar gözükmesi için). Ama ekleme direkt olarak böyle yazılırsa;
+                    popup.classList.remove("openPopup");
+                    popup.classList.add("openPopup"); efekt gözükmez. Efekt gözükmesi için
+                    ekleme işleminin gecikmeli bir şekilde yapılması lazım */
+        
+                    // Efekti uygulamak için gecikmeli olarak .openPopup sınıfını ekle
+                    setTimeout(() => {
+                       popup.classList.add("openPopup");
+                    }, 50); // 50 milisaniyelik bir gecikme ekleyerek efekti uygula
+                    
+                    products.classList.add("blurred");
+                    orderDiv.classList.add("blurred");
+        
+                    var crossMark1 = document.querySelector(".fa-solid.fa-xmark");
+                    crossMark1.addEventListener("click", event =>{
+                       popup.style.display = "none";
+                       products.classList.remove("blurred");
+                       orderDiv.classList.remove("blurred");
+        
+                    });
+        
+              });
+        
+              /*Ücretsiz Kargo*/
+              var freeShip = document.createElement("p");
+              freeShip.classList.add("freeShip");
+              freeShip.textContent = "Free shipping for orders over $100";
+              orderDiv.appendChild(freeShip);
+        
+            }
+        
+            function updateFees(wholeCharge)
+            {
+              /*Control cargo fee*/
+              if(wholeCharge >= 100) { span2.textContent = "$0"; }
+              else {span2.textContent = "$10"; }
+                 
+              /* update Total Fee*/
+              var totalFee;
+              if(span2.textContent === "$10")
+              {
+                 totalFee = wholeCharge + 10;
+              }
+        
+              else{
+                 totalFee = wholeCharge;
+              }
+        
+              span3.textContent ="$" + totalFee.toString();
+              /*Update Products Fee without Cargo*/
+              
+              span1.textContent = "$" + wholeCharge.toString();
+            }
+        
+           var cardButtons = document.querySelectorAll(".cardTypes");
+            
+           cardButtons.forEach(button => {
+              button.addEventListener("click", event => {
+                 button.classList.toggle("selectedCard");
+                 /*Yani, her tıklamada, toggle yöntemi önce düğmenin sınıflarını kontrol eder.
+                 Eğer düğme "selectedCard" sınıfına sahip değilse, bu sınıfı ekler ve düğme seçilmiş gibi görünür.
+                 Eğer düğme zaten "selectedCard" sınıfına sahipse, bu sınıfı kaldırır ve düğme seçili olmaktan çıkar.*/
+              });
+           });
+        
+           var popUp = document.querySelector(".popUp");
+           payButton = document.querySelector(".pay");
+           var card = document.querySelector(".cardInformation");
+           var personal = document.querySelector(".personalInformation");
+        
+              payButton.addEventListener("click", event => {
+        
+                 popUp.style.display = "none";
+                 var orderReceived = document.createElement("div");
+                 orderReceived.classList.add("orderReceived");
+                 document.body.appendChild(orderReceived); /* !!!!! */
+                 
+                 var loader = document.createElement("img");
+                 loader.src = "basket_images/loading.gif";
+                 loader.classList.add("loading");
+                 orderReceived.appendChild(loader);
+        
+                 var processing = document.createElement("h2");
+                 processing.textContent = "Processing your payment...";
+                 processing.style.textAlign = "center";
+                 processing.style.color = "rgb(88, 88, 88)";
+                 orderReceived.appendChild(processing);
+        
+                 setTimeout(function() {
+                    loader.style.display = "none";
+                    processing.style.display = "none";
+                    let crossMark = document.createElement("i");
+                    crossMark.classList.add("fas","fa-xmark");
+                    orderReceived.appendChild(crossMark);
+        
+                    crossMark.addEventListener("click", event =>{
+                       orderReceived.style.display = "none";
+                       products.classList.remove("blurred");
+                       orderDiv.classList.remove("blurred");
+        
+                    });
+        
+                    let receivedText = document.createElement("h1");
+                    receivedText.textContent = "Thank you for your purchase! Your order has been received";
+                    receivedText.classList.add("receivedText");
+                    orderReceived.appendChild(receivedText);
+        
+                    let tick = document.createElement("i");
+                    tick.classList.add("fas","fa-circle-check");
+                    orderReceived.appendChild(tick);
+        
+                 }, 4000); // 2 saniye sonra ödeme başarılı kabul edildi
+                 
+             
+              });
+        
+              
+              fetch('header.html')
+                 .then(response => response.text())
+                 .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+              });
+        </script>
+
+</body>
+
+</html>

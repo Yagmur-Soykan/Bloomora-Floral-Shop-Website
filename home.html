@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
+
+    <style>
+        body {
+             overflow-x: hidden;
+            /* Yatay scroll bar'ı gizler */
+        }
+         section{
+             margin-top:90px;
+        }
+         .home{
+             margin-top:0px;
+             position:relative;
+             margin-left:-8px;
+             width:101%;
+             height:100vh;
+             background-image:url("home_images/background.jpeg");
+             z-index: 999;
+             background-size:cover;
+             background-position:center;
+             display:flex;
+             align-items:center;
+             justify-content:flex-start;
+            /* flex-start: Öğeler sol kenara (yatay eksende) hizalanır. */
+        }
+         .homeText{
+             margin-left:55px;
+        }
+         .homeText h1{
+             margin-bottom:20px;
+             font-family:'Leckerli One',cursive;
+             font-weight:bold;
+             color:rgb(119, 3, 55);
+             font-size:50px;
+        }
+         .homeText p{
+             color:rgb(47, 43, 43);
+             padding-bottom:5px;
+             font-size:28px;
+             font-weight:bold;
+             line-height:40px;
+            /* yazılar arası boşluğu belirliyor */
+        }
+         .btn{
+             background-color:rgb(119,3,55);
+             color:white;
+             height:50px;
+             width:260px;
+             outline:none;
+             font-size:20px;
+             border:solid 2px black;
+        }
+         .btn:hover{
+             background-color:pink;
+             color:black;
+        }
+         .btn a{
+             text-decoration: none;
+             color:white;
+        }
+         .special-text {
+             color:rgb(241, 191, 199);
+        }
+         .banner{
+             margin-top:10px;
+             display:flex;
+             justify-content: center;
+            /* Yatay merkezleme */
+             align-items: center;
+            /* Dikey merkezleme */
+            /*CSS düzenlemeleri, üst seviye bir öğeyi (örneğin .banner) hedef aldığınızda, içindeki alt öğeleri (örneğin .banner-img div'leri) da etkiler. Bu nedenle, .banner sınıfına justify-content: center;
+             ve align-items: center;
+             özelliklerini eklediğinizde, .banner içindeki tüm içerikler, yani .banner-img div'leri de ekranın yatay ve dikey merkezine hizalanır. */
+        }
+         .banner img{
+             width:380px;
+             height:250px;
+             cursor:pointer;
+             padding:35px;
+        }
+         .banner-img:hover img{
+            /* .banner-img içindeki img öğelerini hedefler.*/
+             transform:scale(1.1);
+            /*. scale işlevi, öğenin boyutunu belirtilen oranda büyütür veya küçültür.*/
+        }
+         .newProduct{
+             margin-top:3px;
+        }
+         .cicekler{
+             display:flex;
+             text-align:center;
+            /* flex-wrap özelliği, bir dizi elemanın (örneğin, çiçek resimleri) bir konteyner içinde sığmaması durumunda alt satıra geçip geçmemesini kontrol eder. 1.satırda sığmayınca diekt 2.satıra geçsin diye böyle yaptık. */
+             justify-content: space-between;
+             flex-wrap:wrap;
+        }
+         .cicekler img {
+             border:solid 0.1px black;
+             box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.1), -1px -1px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* ÖNEMLİ !!!! box-shadow --> bize gölgelik ekler. box-shadow: offsetX offsetY blurRadius spreadRadius color;
+         offsetX: Gölgenin yatay (sağa veya sola) konumunu ayarlar. Pozitif değer sağa, negatif değer sola gölge ekler. offsetY: Gölgenin dikey (yukarı veya aşağı) konumunu ayarlar. Pozitif değer aşağıya, negatif değer yukarıya gölge ekler. blurRadius: Gölgenin bulanıklık miktarını belirler. Bu değer ne kadar yüksekse, gölge o kadar yumuşak ve dağılmış görünür. Bu kodda, ilk gölge efekti sağ ve alt kenarlara 1px yatay ve dikey ofset değerleriyle eklenirken, ikinci gölge efekti sol ve üst kenarlara -1px yatay ve dikey ofset değerleriyle eklenir. Bu sayede, elementin her dört kenarında da gölge efekti oluşur. */
+         .cicekler .first{
+             position:relative;
+             margin-top:10px;
+             margin-left:5px;
+             margin-bottom:20px;
+             padding:63px;
+             box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.1), -1px -1px 8px rgba(0, 0, 0, 0.1);
+        }
+         .cicekler .second{
+             position:relative;
+             margin-top:10px;
+             margin-left:5px;
+             margin-bottom:20px;
+             padding:58px;
+             box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.1), -1px -1px 8px rgba(0, 0, 0, 0.1);
+             width:240px;
+        }
+         .cicekler img:hover{
+             transform:scale(1.1);
+        }
+         .cicekler h3:hover{
+             color:rgb(235, 46, 184);
+             cursor:pointer;
+        }
+         .cicekler h4{
+             color:rgb(69, 65, 65);
+             font-size:30px;
+             font-weight:600;
+        }
+         .top{
+             position:absolute;
+             width:80px;
+             height:35px;
+             left:0px;
+             top:0px;
+             background-color:rgb(241, 94, 119);
+        }
+         .top p{
+             color:white;
+             font-size:12.5px;
+             font-weight:bold;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             text-align: center;
+            /* Metni yatayda ortala */
+        }
+         .cart{
+             position:absolute;
+             width:358px;
+             height:50px;
+             left:0px;
+             right:0px;
+             bottom:0px;
+            /* Siyah ve %50 şeffaflıkta arka plan */
+        }
+         .cart a{
+             color:white;
+             text-decoration:none;
+             font-size:25px;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             height: 100%;
+             background-color: rgba(0, 0, 0, 0.8);
+             transition:opacity 0.8s;
+             opacity:0;
+            /*dikeyde tamamen ortalanmasını istersek, içerik yüksekliği için height: 100%;
+             kullanabiliriz. */
+        }
+         .first:hover a {
+             opacity:1;
+        }
+         .top2{
+             position:absolute;
+             width:80px;
+             height:35px;
+             margin-left:-63px;
+             top:0px;
+             background-color:rgb(241, 94, 119);
+        }
+         .top2 p{
+             color:white;
+             font-size:12.5px;
+             font-weight:bold;
+        }
+         .new img{
+             margin-top:-15px;
+             width:380px;
+             height:250px;
+             cursor:pointer;
+        }
+         .Date{
+             color:rgb(93, 91, 91);
+             font-size:20px;
+             display:flex;
+        }
+         .Date i{
+             margin-left:208px;
+             margin-right:6px;
+             color:rgb(93, 91, 91);
+        }
+         .newHeader{
+             font-size:20.2px;
+        }
+         .new{
+             width:380px;
+             height:250px;
+             margin-bottom:100px;
+        }
+         .new a{
+             font-weight:bold;
+             text-decoration:none;
+             color:black;
+        }
+         .Blog {
+             display:flex;
+             justify-content: space-between;
+             text-align:center;
+             padding:0px;
+             margin-left:50px;
+             margin-right:50px;
+        }
+         .newHeader:hover{
+             color:rgb(3, 3, 92);
+             cursor:pointer;
+        }
+         .new:hover img{
+             transform:scale(1.1);
+        }
+         .contact h1{
+             padding-top:20px;
+             color:rgb(215, 210, 210);
+             margin-left:49px;
+        }
+         .contactDiv ul li a{
+             color:rgb(74, 71, 71);
+             font-weight:bold;
+        }
+         .contactDiv ul li{
+             padding:10px;
+        }
+         .contact{
+             display:flex;
+             justify-content:center;
+             background-color:black;
+             width:102%;
+             height:340px;
+             margin-left:-10px;
+        }
+         .contact .contactDiv{
+             padding-right:60px;
+        }
+         .contactDiv ul a:hover{
+             transform:translateX(-10px);
+            /* ÇALIŞMIYOR BAK!!!*/
+             color:rgb(237, 68, 161);
+        }
+         .socialMedia{
+             display:flex;
+             align-items:center;
+             justify-content:space-between;
+             padding-left:8px;
+        }
+         .socialMedia i{
+             color:rgb(237, 68, 161);
+             margin-top:-24px;
+             margin-left:3px;
+             font-size:16px;
+             padding:13px;
+             background-color:transparent;
+             border:solid 2px rgb(237, 68, 161);
+             border-radius:40px;
+             width:0px;
+             height:0px;
+             display:flex;
+             align-items:center;
+             justify-content:center;
+        }
+         .socialMedia a{
+             text-decoration:none 
+        }
+         .socialMedia i:hover{
+             color:white;
+             background-color:rgb(237, 68, 161);
+             transform:scale(1.20);
+        }
+        /* ÖNEMLİ: align-items özelliği, içeriği olan öğeleri dikey olarak ortalamak için tasarlanmıştır. Ancak, içeriği olmayan bir öğenin (örneğin <h1>) dikey olarak ortalanması gerekiyorsa, öğenin kendisine bir yükseklik (height) verilmesi gerekebilir. Yani, height: 100%;
+         ifadesi, içeriği olmayan bir öğenin (bu durumda <h1>) dikeyde tam boyutunu almasını sağlayarak, align-items: center;
+         ile dikey olarak ortalanmasına yardımcı olabilir. İçerik, öğenin etiketleri arasına yazılan metin, görseller, bağlantılar, liste öğeleri, tablolar, form elemanları gibi unsurları ifade eder. Örneğin, <p> öğesi paragraf içeriğini tutar, <img> öğesi görüntü içeriğini temsil eder, <a> öğesi bağlantı içeriğini taşır. İçeriği olan bir öğeyi height: 100%;
+         ile yüksekliğini doldurmak, içeriğin öğeyi tamamen kaplamasını sağlamak veya belirli bir tasarım amacına uygun bir görünüm oluşturmak için kullanılabilir. */
+         .scroll i{
+             font-size:35px;
+             color:rgb(237, 68, 161);
+        }
+         .scroll{
+             position:fixed;
+             bottom:25px;
+             right:25px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+
+    <!-- HOME SECTION -->
+    <section class="home">
+        <!-- . <section> etiketi, web sayfanısındaki içeriği farklı bölümlere ayırmak için kullanılır. -->
+        <div class="homeText ">
+
+            <h1 style="margin-top:100px;">Find your own Happine<span class="special-text">ss</span></h1>
+            <!--  ONEMLİ!!! span : Bir metin veya içerik parçasını gruplamak ve bu gruplama üzerinde CSS stili uygulamak için kullanİlİr.-->
+            <p>Make a bouquet and pick up a gift with
+                <br> your wishes. Deliver to any corner of the city.</p>
+            <button class="btn"><a href="shop.html">Pick a Bouquet</a></button>
+
+        </div>
+    </section>
+
+    <!-- BANNER SECTION -->
+    <section class="banner">
+
+        <div class="banner-img">
+            <img src="home_images/banner-img1.png">
+        </div>
+
+        <div class="banner-img">
+            <img src="home_images/banner-img2.png">
+        </div>
+
+        <div class="banner-img">
+            <img src="home_images/banner-img3.png">
+        </div>
+
+    </section>
+
+    <!-- NEW PRODUCT SECTION -->
+    <section class="newProduct">
+
+        <div class="center-text">
+            <h2 style="text-align:center; font-size:50px;">New Arrival Items</h2>
+        </div>
+
+        <div class="cicekler">
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower1.jpg">
+                <h3>RED ROSE TREE</h3>
+                <h4>$45.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower2.jpg">
+                <h3>PİNK PEONY</h3>
+                <h4>$35.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower3.jpg">
+                <h3>ORANGE LILY</h3>
+                <h4>$40.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower4.jpg">
+                <h3>RED & WHITE LILY</h3>
+                <h4>$30.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="second">
+                <img style="width:230px; height:260px" src="home_images/home_flower5.jpg">
+                <h3>COLORFUL TULIPS</h3>
+                <h4>$35.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="second">
+                <img style="width:230px; height:260px;" src="home_images/home_flower6.jpg">
+                <h3>SUNFLOWER</h3>
+                <h4>$25.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="second">
+                <img style="width:230px; height:260px" src="home_images/home_flower7.jpg">
+                <h3>COLORFUL GERBERA DAISY</h3>
+                <h4>$30.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+
+
+            <div class="second">
+                <img style="width:230px; height:260px" src="home_images/home_flower8.jpg">
+                <h3>HARMONY BLOOMS</h3>
+                <h4>$50.00</h4>
+
+                <div class="top">
+                    <p>HOT</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- BANNER 2 SECTION -->
+    <section class="banner">
+
+        <div class="banner-img">
+            <img style="width:500px; height:280px;" src="home_images/banner-img4.jpg">
+        </div>
+
+        <div class="banner-img">
+            <img style="width:500px; height:280px;" src="home_images/banner-img5.jpg">
+        </div>
+
+    </section>
+
+    <!-- NEW PRODUCT 2 SECTION -->
+    <section class="newProduct">
+        <div class="center-text">
+            <h2 style="text-align:center; font-size:50px;">BEST SELLERS</h2>
+        </div>
+
+        <div class="cicekler">
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower9.jpg">
+                <h3>ELEGANCE MEDLEY</h3>
+                <h4>$60.00</h4>
+
+                <div class="top2">
+                    <p>TOP</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower10.jpg">
+                <h3>PINK CARNATION</h3>
+                <h4>$35.00</h4>
+
+                <div class="top2">
+                    <p>TOP</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower11.jpg">
+                <h3>TROPICAL BLAZE</h3>
+                <h4>$50.00</h4>
+
+                <div class="top2">
+                    <p>TOP</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+            <div class="first">
+                <img style="width:230px; height:260px" src="home_images/home_flower12.jpg">
+                <h3>RAINBOW BLOSSOM</h3>
+                <h4>$40.00</h4>
+
+                <div class="top2">
+                    <p>TOP</p>
+                </div>
+                <div class="cart"><a href="#">Add to cart</a></div>
+
+            </div>
+
+        </div>
+
+        <!-- LATEST NEW SECTION -->
+
+        <h1 style="text-align:center; font-size:50px;">LATEST NEWS</h1>
+
+        <section class="Blog">
+
+
+            <div class="new">
+                <img src="home_images/news1.jpg">
+                <p class="Date">June 07, 2023<i style="margin-left:230px;" class="fa-regular fa-comment"></i>4</p>
+                <a class="newHeader" href="news.html#one">Flower Workshop: Create Stunning Bouquets</a>
+            </div>
+
+            <div class="new">
+                <img src="home_images/news2.jpg">
+                <p class="Date">July 21, 2023<i style="margin-left:232px;" class="fa-regular fa-comment"></i>3</p>
+                <a class="newHeader" href="news.html#two">The Language of Flowers: Unveiling Hidden Messages in Every Peta</a>
+            </div>
+
+            <div class="new">
+                <img src="home_images/news3.jpg">
+                <p class="Date">August 12, 2023<i class="fa-regular fa-comment"></i>2</p>
+                <a class="newHeader" href="news.html#three">Petals in Poetry: How Flowers Have Inspired Art and Literature Throughout History</a>
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact">
+
+            <div class="contactDiv">
+
+                <h1>MY ACCOUNT</h1>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Checkout</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Shopping Cart</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                </ul>
+            </div>
+
+            <div class="contactDiv">
+
+                <h1>QUICK LINKS</h1>
+                <ul>
+                    <li><a href="#">Store Location</a></li>
+                    <li><a href="#">Orders Tracking</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">My account</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="contactDiv">
+
+                <h1>INFORMATION</h1>
+                <ul>
+                    <li><a href="#">Privacy Page</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Delivery Information</a></li>
+                    <li><a href="#">Term & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="contactDiv">
+
+                <h1>CUSTOMER SERVICE</h1>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Help & Contact Us</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Online Stores</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="contactDiv">
+
+                <h1 style="margin-bottom:27px;">BLOOMORA</h1>
+                <p style="text-decoration:none; color:rgb(74, 71, 71); font-weight:bold; margin-left:48px;">Connect with us</p>
+                <br>
+                <div style="margin-left:35px;">
+                    <div class="socialMedia">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+
+                </div>
+
+        </section>
+
+        <p style="color:rgb(74, 71, 71); margin-top:-25px; text-align:center; font-size:18px;">© late 2023 Yagmur Soykan. All Rights Reserved</p>
+
+        <a href="#" class="scroll"><i class="fa-solid fa-circle-arrow-up"></i></a>
+
+
+        <script>
+            fetch('header.html')
+              .then(response => response.text())
+              .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+              });
+        </script>
+
+</body>
+
+</html>
